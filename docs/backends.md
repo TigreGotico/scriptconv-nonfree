@@ -210,5 +210,4 @@ Licence: ghana-g2p is Apache-2.0, but it loads the rule tables of africa-g2p,
 which have no licence grant.
 
 ---
-
-[Index](index.md) · Previous: [How it works](how-it-works.md) · Next: [Licences](licences.md)
+[← Prev](how-it-works.md) · [Home](index.md) · [Next →](licences.md)
