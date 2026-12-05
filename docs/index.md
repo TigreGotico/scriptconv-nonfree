@@ -8,10 +8,27 @@ verify: diff <(ls docs/*.md | xargs -n1 basename | grep -v '^index.md$' | sort) 
 see: README.md, AGENTS.md
 -->
 
-This index lists every page in reading order. scriptconv-nonfree holds the
-scriptconv phonemizer backends whose code, data or dependencies are for
-non-commercial use only, or carry no licence grant. The pages explain how to
-install them, how scriptconv finds them, what each one does, and which
+scriptconv-nonfree holds the scriptconv phonemizer backends whose code, data
+or dependencies are for non-commercial use only, or carry no licence grant.
+You call them through scriptconv as usual.
+
+## Quickstart
+
+```bash
+uv pip install --prerelease=allow "scriptconv[ar-phonemizers]"
+```
+
+```python
+>>> from scriptconv.phonemizers import Phonemizer, get_phonemizer
+>>> get_phonemizer(Phonemizer.MANTOQ).phonemize_string("مَرْحَبًا بِالْعَالَمِ", "ar")
+'marħabanaː bilʕaːlami'
+
+```
+
+## Pages
+
+This index lists every page in reading order. The pages explain how to
+install the backends, how scriptconv finds them, what each one does, and which
 licence each one carries.
 
 1. **[getting-started.md](getting-started.md)**: install the backends
@@ -19,7 +36,7 @@ licence each one carries.
    ran, and use a draft rule table.
 2. **[how-it-works.md](how-it-works.md)**: the scriptconv registry rows that
    point to this package, the import on first use, why no backend here is a
-   language default, the deprecated import paths, and `identity()`.
+   language default, importing a class, and `identity()`.
 3. **[backends.md](backends.md)**: every backend with its extra, languages,
    alphabets, parameters and licence, and the three Arabic backends side by
    side.
@@ -30,6 +47,3 @@ The [scriptconv documentation](https://github.com/TigreGotico/scriptconv/tree/de
 explains the phonemizer contract, the registry, the other backends and the
 text frontend.
 
----
-
-[Index](index.md) · Previous: [README](../README.md) · Next: [Getting started](getting-started.md)

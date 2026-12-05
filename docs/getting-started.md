@@ -129,5 +129,4 @@ package. The [backend reference](backends.md) lists every backend with its
 extra, languages and alphabets.
 
 ---
-
-[Index](index.md) · Previous: [Index](index.md) · Next: [How it works](how-it-works.md)
+[Home](index.md) · [Next →](how-it-works.md)

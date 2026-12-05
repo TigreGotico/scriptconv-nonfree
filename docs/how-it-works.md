@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how scriptconv finds, imports and reports the classes of this package, and why it never picks them by default
-source: scriptconv/phonemizers/registry.py and scriptconv/phonemizers/_moved.py in scriptconv, scriptconv_nonfree/__init__.py, scriptconv_nonfree/phonemizers/__init__.py, scriptconv_nonfree/phonemizers/ar.py
+source: scriptconv/phonemizers/registry.py in scriptconv, scriptconv_nonfree/__init__.py, scriptconv_nonfree/phonemizers/__init__.py, scriptconv_nonfree/phonemizers/ar.py
 generated: no
 verify: python -m doctest docs/how-it-works.md
 see: docs/backends.md, docs/phonemizers.md in scriptconv
@@ -86,20 +86,19 @@ to another backend:
 
 ```
 
-## Deprecated import paths in scriptconv
+## Import a class
 
-scriptconv also gives each class of this package at a deprecated path in
-scriptconv, for example `scriptconv.phonemizers.ar.MantoqPhonemizer`. The first use
-of such a path warns with a `DeprecationWarning`:
+Import a class from this package, or load it through the scriptconv registry:
 
 ```python
-from scriptconv.phonemizers.ar import MantoqPhonemizer
-# DeprecationWarning: scriptconv.phonemizers.ar.MantoqPhonemizer is deprecated and will be removed in scriptconv 0.1.0; import it from scriptconv_nonfree.phonemizers.ar (`pip install scriptconv[ar-phonemizers]`)
+from scriptconv_nonfree.phonemizers.ar import MantoqPhonemizer
+
+from scriptconv.phonemizers import Phonemizer, get_phonemizer
+phonemizer = get_phonemizer(Phonemizer.MANTOQ)
 ```
 
-`scriptconv.phonemizers._moved.REMOVAL_VERSION` names the scriptconv release
-that removes these paths. Import from `scriptconv_nonfree.phonemizers` or call
-`get_phonemizer`.
+The registry call is the stable way to get a backend: it imports this package
+on first use.
 
 ## The identity of a backend
 
@@ -125,5 +124,4 @@ because that distribution then runs in place of the copy in this package.
 explains the contract, the registry and the revision.
 
 ---
-
-[Index](index.md) · Previous: [Getting started](getting-started.md) · Next: [Backend reference](backends.md)
+[← Prev](getting-started.md) · [Home](index.md) · [Next →](backends.md)

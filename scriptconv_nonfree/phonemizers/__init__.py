@@ -1,7 +1,6 @@
-"""Phonemizer wrappers moved out of scriptconv for non-commercial or unlicensed parts.
+"""Phonemizer wrappers for backends with a non-commercial or missing licence.
 
-Each module mirrors the scriptconv module it came from
-(``scriptconv.phonemizers.ar``, ``.vi``, ``.africa``, ``.ghana``). The
-classes subclass :class:`scriptconv.phonemizers.base.BasePhonemizer`, and
-scriptconv's registry imports them lazily.
+The modules are ``ar``, ``vi``, ``africa`` and ``ghana``. The classes subclass
+:class:`scriptconv.phonemizers.base.BasePhonemizer`, and scriptconv's registry
+imports them lazily.
 """
