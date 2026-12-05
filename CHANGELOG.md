@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3a5](https://github.com/TigreGotico/scriptconv-nonfree/tree/0.2.3a5) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-nonfree/compare/0.2.3a4...0.2.3a5)
+
+**Merged pull requests:**
+
+- docs: import paths of this package, page footers and index [\#13](https://github.com/TigreGotico/scriptconv-nonfree/pull/13) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.3a4](https://github.com/TigreGotico/scriptconv-nonfree/tree/0.2.3a4) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-nonfree/compare/0.2.3a3...0.2.3a4)
