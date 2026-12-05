@@ -97,8 +97,8 @@ from scriptconv.phonemizers import Phonemizer, get_phonemizer
 phonemizer = get_phonemizer(Phonemizer.MANTOQ)
 ```
 
-The registry call is the stable way to get a backend: it picks the language
-default and imports this package on first use.
+The registry call is the stable way to get a backend: it imports this package
+on first use.
 
 ## The identity of a backend
 
