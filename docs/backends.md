@@ -68,7 +68,7 @@ All three write the letter ث as `^`, which `Alphabet.IPA` gives as `θ`.
 ### mantoq
 
 `MantoqPhonemizer` runs the pipeline of mantoq (github.com/mush42/mantoq):
-it writes digits as Arabic words with ovos-number-parser, then runs the
+it writes digits as Arabic words with numtag, then runs the
 phonetiser and the mantoq tokenizer. It uses an installed `mantoq`
 distribution when there is one, and the copy in
 `scriptconv_nonfree/phonemizers/_vendored/mantoq` when there is not. The copy
