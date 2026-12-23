@@ -74,7 +74,7 @@ The SPDX expression of the package is
 | Files in `scriptconv_nonfree/phonemizers/_vendored/mantoq/` | Licence | Notice |
 | --- | --- | --- |
 | `scriptconv_nonfree/phonemizers/_vendored/mantoq/buck/phonetise_buckwalter.py` | CC-BY-NC-4.0 | `LICENSE.md` and `LICENSE.cc-by-nc-4.0`, from nawarhalabi/Arabic-Phonetiser |
-| `scriptconv_nonfree/phonemizers/_vendored/mantoq/num2words.py` | Apache-2.0 | `LICENSE`, written for scriptconv on ovos-number-parser |
+| `scriptconv_nonfree/phonemizers/_vendored/mantoq/num2words.py` | Apache-2.0 | `LICENSE`, written for scriptconv on numtag |
 | every other file | MIT | `LICENSE.mantoq`, from mush42/mantoq |
 
 | Other files | Licence | Notice |

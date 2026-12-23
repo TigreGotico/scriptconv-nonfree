@@ -27,6 +27,12 @@ UNCHANGED = {
     "2026": "ألفان وستة وعشرون",
     "3.5": "ثلاثة فاصلة خمسة",
     "100": "مئة",
+    "300": "ثلاثمئة",
+    "2.50": "اثنان فاصلة خمسة",
+    "3.14159": "ثلاثة فاصلة واحد أربعة اثنان",
+    "1000000000000": "تريليون",
+    "2000000000000": "تريليونان",
+    "3000000000000": "ثلاثة تريليونات",
 }
 
 # A digit run one digit over what the tables speak as one quantity.
@@ -70,6 +76,11 @@ class TestLongDigitRuns(unittest.TestCase):
     def test_runs_within_the_cap_keep_their_output(self):
         for number, expected in UNCHANGED.items():
             self.assertEqual(numbers.num2words(number), expected, number)
+
+    def test_the_decimals_of_a_15_digit_number_are_the_written_ones(self):
+        whole = "9" * MAX_QUANTITY_DIGITS
+        self.assertEqual(numbers.num2words(whole + ".14"),
+                         UNCHANGED[whole] + " فاصلة واحد أربعة")
 
     def test_the_number_step_uses_the_cap_the_tests_assume(self):
         self.assertEqual(getattr(numbers, "MAX_QUANTITY_DIGITS", None),

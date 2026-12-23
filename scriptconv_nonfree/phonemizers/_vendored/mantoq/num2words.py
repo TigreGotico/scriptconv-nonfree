@@ -1,24 +1,23 @@
 """Arabic number verbalization for the mantoq pipeline.
 
 Digits are folded to ASCII (Arabic-Indic ٠-٩ and Extended Arabic-Indic ۰-۹
-forms included) and verbalized with ``ovos_number_parser``'s Arabic locale.
+forms included) and verbalized with the Arabic lexicon of ``numtag``.
 Number words are emitted undiacritized; the tashkeel step upstream of g2p
 diacritizes them together with the rest of the sentence.
 """
 import re
+from decimal import Decimal
 from functools import partial
 
 NUM_REGEX = re.compile(r"\d+(?:\.\d+)?")
 PERCENT_NO_DIAC = "بالمئة"
 
-# The longest digit run that is still one quantity the Arabic number tables
-# speak with their own scale words: the top entry of ``_SCALES_AR`` is
-# تريليون, 10**12 (``ovos_number_parser/numbers_ar.py``), so 15 digits
-# (10**15 - 1) is the largest value they compose. Beyond it the tables recycle
-# their scale words ("ألف تريليون"), and no speaker reads such a run as one
-# quantity: it is read digit by digit, each digit with its own word.
+# The longest digit run that is read as one quantity: the largest scale word is
+# تريليون, 10**12, so 15 digits (10**15 - 1) is the largest value it composes.
+# No speaker reads a longer run as one quantity: it is read digit by digit,
+# each digit with its own word.
 MAX_QUANTITY_DIGITS = 15
-# The word pronounce_number puts between the parts of a decimal (فاصلة).
+# The word between the parts of a decimal.
 DECIMAL_SEPARATOR_WORD = "فاصلة"
 
 # Arabic-Indic (U+0660-0669) and Extended Arabic-Indic (U+06F0-06F9) -> ASCII
@@ -34,15 +33,22 @@ def normalize_digits(text: str) -> str:
     return text.translate(_DIGIT_TABLE)
 
 
+def _spell(number: Decimal) -> str:
+    """The words of a number, in the spelling that published mantoq models read:
+    the joined hundreds (ثلاثمئة), تريليون and فاصلة."""
+    from numtag import spell
+    words = spell(number, "ar", variant="joined", first=True)[0].text
+    return words.replace("ترليون", "تريليون").replace(
+        " فاصل ", f" {DECIMAL_SEPARATOR_WORD} ")
+
+
 def _read_digit_by_digit(digits: str) -> str:
     """Read a digit run as separate digits, one number word each."""
-    from ovos_number_parser import pronounce_number
-    return " ".join(pronounce_number(int(digit), lang="ar")
-                    for digit in digits)
+    words = {digit: _spell(Decimal(digit)) for digit in set(digits)}
+    return " ".join(words[digit] for digit in digits)
 
 
 def _convert_num2words(m: re.Match, *, apply_tashkeel):
-    from ovos_number_parser import pronounce_number
     number = m.group(0)
     whole, _, fraction = number.partition(".")
     if len(whole) > MAX_QUANTITY_DIGITS:
@@ -53,8 +59,7 @@ def _convert_num2words(m: re.Match, *, apply_tashkeel):
             words += " " + DECIMAL_SEPARATOR_WORD + " " + \
                 _read_digit_by_digit(fraction)
         return words
-    value = float(number) if fraction else int(number)
-    return pronounce_number(value, lang="ar")
+    return _spell(Decimal(number))
 
 
 def num2words(text: str, handle_percent=True, apply_tashkeel: bool = True) -> str:
